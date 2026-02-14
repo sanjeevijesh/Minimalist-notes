@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Minimalist Notes</title>
+  <link rel="icon" type="image/png" href="images/sticky-note.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body onload="updateNavbarAuth()">
+
+<nav class="navbar">
+  <div class="logo"><i class="fa-solid fa-note-sticky"></i> Minimalist Notes</div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <div class="navbar-controls">
+    <ul class="nav-menu" id="navMenu">
+      <li class="home-dropdown">
+      <button class="dropdown-btn" onclick="toggleDropdown()" aria-label="Home menu">
+        Home <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="dropdown-content" id="homeDropdown">
+        <a href="home-page-1.html">Home Page 1</a>
+        <a href="home-page-2.html">Home Page 2</a>
+      </div>
+    </li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html"">Dashboard</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
+    <button class="rtl-toggle" id="rtl-toggle"><i class="fa-solid fa-align-left" id="rtl-icon"></i></button>
+  </div>
+</nav>
+
+<main class="legal-page">
+  
+  <div class="careers-hero">
+    <h1>Join Our Team</h1>
+    <p>Help us build the future of note-taking. We're looking for talented, passionate people to join our mission of creating the most focused writing experience.</p>
+  </div>
+
+  <div class="perks-grid">
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-laptop"></i></div>
+      <h3>Remote-First</h3>
+      <p>Work from anywhere. We're a fully distributed team across the globe.</p>
+    </div>
+    
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-heart"></i></div>
+      <h3>Health Benefits</h3>
+      <p>Comprehensive health, dental, and vision coverage for you and your family.</p>
+    </div>
+    
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-plane"></i></div>
+      <h3>Unlimited PTO</h3>
+      <p>Take the time you need to recharge. We trust you to manage your time.</p>
+    </div>
+    
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+      <h3>Competitive Salary</h3>
+      <p>Industry-leading compensation with equity options for all team members.</p>
+    </div>
+    
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-book"></i></div>
+      <h3>Learning Budget</h3>
+      <p>$2,000 annual budget for courses, books, and conferences.</p>
+    </div>
+    
+    <div class="perk-card">
+      <div class="perk-icon"><i class="fa-solid fa-users"></i></div>
+      <h3>Team Retreats</h3>
+      <p>Annual company retreats to beautiful locations around the world.</p>
+    </div>
+  </div>
+
+  <div class="job-listings">
+    <h2>Open Positions</h2>
+    
+    <div class="job-card">
+      <div class="job-header">
+        <h3>Senior Full-Stack Engineer</h3>
+      </div>
+      <div class="job-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Remote (US/EU)</span>
+        <span><i class="fa-solid fa-clock"></i> Full-Time</span>
+        <span><i class="fa-solid fa-briefcase"></i> Engineering</span>
+      </div>
+      <p class="job-description">We're looking for an experienced full-stack engineer to help build and scale our platform. You'll work on both frontend (React) and backend (Node.js, PostgreSQL) systems.</p>
+      <a href="mailto:careers@minimalistnotes.app?subject=Senior Full-Stack Engineer" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <h3>Product Designer</h3>
+      </div>
+      <div class="job-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Remote (Worldwide)</span>
+        <span><i class="fa-solid fa-clock"></i> Full-Time</span>
+        <span><i class="fa-solid fa-briefcase"></i> Design</span>
+      </div>
+      <p class="job-description">Join our design team to create beautiful, intuitive interfaces. You'll own the entire design process from research to final implementation.</p>
+      <a href="mailto:careers@minimalistnotes.app?subject=Product Designer" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <h3>Mobile Developer (iOS/Android)</h3>
+      </div>
+      <div class="job-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Remote (Any Timezone)</span>
+        <span><i class="fa-solid fa-clock"></i> Full-Time</span>
+        <span><i class="fa-solid fa-briefcase"></i> Engineering</span>
+      </div>
+      <p class="job-description">Build and improve our native mobile apps. Experience with Swift/Kotlin and cross-platform frameworks welcome.</p>
+      <a href="mailto:careers@minimalistnotes.app?subject=Mobile Developer" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <h3>Customer Success Manager</h3>
+      </div>
+      <div class="job-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Remote (US/Canada)</span>
+        <span><i class="fa-solid fa-clock"></i> Full-Time</span>
+        <span><i class="fa-solid fa-briefcase"></i> Customer Success</span>
+      </div>
+      <p class="job-description">Help our users succeed. You'll work directly with customers to ensure they get maximum value from Minimalist Notes.</p>
+      <a href="mailto:careers@minimalistnotes.app?subject=Customer Success Manager" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <h3>Marketing Lead</h3>
+      </div>
+      <div class="job-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Remote (Worldwide)</span>
+        <span><i class="fa-solid fa-clock"></i> Full-Time</span>
+        <span><i class="fa-solid fa-briefcase"></i> Marketing</span>
+      </div>
+      <p class="job-description">Lead our marketing efforts. You'll develop strategies for growth, content marketing, and community building.</p>
+      <a href="mailto:careers@minimalistnotes.app?subject=Marketing Lead" class="apply-btn">Apply Now</a>
+    </div>
+
+  </div>
+
+  <div class="careers-hero" style="margin-top: 4rem;">
+    <h2>Don't See Your Role?</h2>
+    <p>We're always looking for exceptional talent. Send us your resume and tell us how you can contribute to Minimalist Notes.</p>
+    <a href="mailto:careers@minimalistnotes.app" class="apply-btn" style="display: inline-block; margin-top: 1rem;">Get In Touch</a>
+  </div>
+
+</main>
+
+<!-- ENHANCED FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <h4>Minimalist Notes</h4>
+      <p>Focus. Write. Think.</p>
+
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:support@minimalistnotes.app" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Product -->
+    <div class="footer-column">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+
+
+
+    <!-- Column 4: Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press Kit</a>
+    </div>
+
+    <!-- Column 5: Legal & Support -->
+    <div class="footer-column">
+      <h4>Legal & Support</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Support Center</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+    </div>
+
+  </div>
+
+  <!-- Coming Soon Banner -->
+  <div class="coming-soon-banner">
+    <i class="fa-solid fa-rocket"></i>
+    Desktop App & Advanced Sync Features — Coming Soon
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    © 2026 Minimalist Notes. All rights reserved.
+    
+    <a href="404.html">404 Page</a>
+    
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/theme.js"></script>
+<script>
+function toggleDropdown() {
+  const dropdown = document.getElementById('homeDropdown');
+  dropdown.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

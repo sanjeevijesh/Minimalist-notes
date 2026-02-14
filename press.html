@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Press Kit | Minimalist Notes</title>
+  <link rel="icon" type="image/png" href="images/sticky-note.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body onload="updateNavbarAuth()">
+
+<nav class="navbar">
+  <div class="logo"><i class="fa-solid fa-note-sticky"></i> Minimalist Notes</div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <div class="navbar-controls">
+    <ul class="nav-menu" id="navMenu">
+      <li class="home-dropdown">
+      <button class="dropdown-btn" onclick="toggleDropdown()" aria-label="Home menu">
+        Home <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="dropdown-content" id="homeDropdown">
+        <a href="home-page-1.html">Home Page 1</a>
+        <a href="home-page-2.html">Home Page 2</a>
+      </div>
+    </li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html"">Dashboard</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
+    <button class="rtl-toggle" id="rtl-toggle"><i class="fa-solid fa-align-left" id="rtl-icon"></i></button>
+  </div>
+</nav>
+
+<main class="legal-page">
+  
+  <div class="press-intro">
+    <h1>Press Kit</h1>
+    <p>Resources for media, journalists, and content creators</p>
+  </div>
+
+  <div class="press-sections">
+    
+    <div class="press-section">
+      <h2>Company Information</h2>
+      <p><strong>Company Name:</strong> Minimalist Notes Inc.</p>
+      <p><strong>Founded:</strong> 2024</p>
+      <p><strong>Headquarters:</strong> San Francisco, CA, USA</p>
+      <p><strong>Description:</strong> Minimalist Notes is a distraction-free note-taking application that helps millions of users focus on their writing. With features like end-to-end encryption, cross-platform sync, and a beautiful minimalist interface, we're reimagining what a note-taking app can be.</p>
+      <p><strong>Website:</strong> <a href="https://minimalistnotes.app">minimalistnotes.app</a></p>
+      <p><strong>Contact:</strong> <a href="mailto:press@minimalistnotes.app">press@minimalistnotes.app</a></p>
+    </div>
+
+    <div class="press-section">
+      <h2>Downloadable Assets</h2>
+      <div class="download-grid">
+        <div class="download-item">
+          <i class="fa-solid fa-image"></i>
+          <h4>Logo Pack</h4>
+          <p>SVG, PNG (Light & Dark)</p>
+          <a href="#download-logos">Download</a>
+        </div>
+        <div class="download-item">
+          <i class="fa-solid fa-camera"></i>
+          <h4>Screenshots</h4>
+          <p>High-res product images</p>
+          <a href="#download-screenshots">Download</a>
+        </div>
+        <div class="download-item">
+          <i class="fa-solid fa-palette"></i>
+          <h4>Brand Colors</h4>
+          <p>Color palette & guidelines</p>
+          <a href="#download-colors">Download</a>
+        </div>
+        <div class="download-item">
+          <i class="fa-solid fa-file-pdf"></i>
+          <h4>Media Kit</h4>
+          <p>Complete press package</p>
+          <a href="#download-kit">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="press-section">
+      <h2>Key Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">500K+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10M+</div>
+          <div class="stat-label">Notes Created</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.8/5</div>
+          <div class="stat-label">User Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Countries</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="press-section">
+      <h2>Awards & Recognition</h2>
+      <ul>
+        <li>🏆 Product Hunt - Product of the Day (March 2025)</li>
+        <li>⭐ Featured in App Store - Best New Apps (April 2025)</li>
+        <li>📱 Android Authority - Top 10 Productivity Apps 2025</li>
+        <li>✨ TechCrunch - Startups to Watch 2025</li>
+        <li>🎯 Webby Awards - Nominee for Best Productivity Tool</li>
+      </ul>
+    </div>
+
+    <div class="press-section">
+      <h2>Recent Press Coverage</h2>
+      <ul>
+        <li><strong>TechCrunch</strong> - "Minimalist Notes raises $5M to expand globally" (Jan 2026)</li>
+        <li><strong>The Verge</strong> - "The best note-taking app you've never heard of" (Dec 2025)</li>
+        <li><strong>Wired</strong> - "How Minimalist Notes is changing productivity" (Nov 2025)</li>
+        <li><strong>Forbes</strong> - "Top 10 tools for remote workers" (Oct 2025)</li>
+      </ul>
+    </div>
+
+    <div class="press-section">
+      <h2>Leadership</h2>
+      <p><strong>Sarah Anderson</strong> - Founder & CEO<br>
+      Former product lead at Google Keep with 12 years experience in productivity software.</p>
+      
+      <p><strong>Michael Chen</strong> - Lead Engineer<br>
+      Previously at Microsoft and Amazon, specializing in cloud infrastructure and security.</p>
+    </div>
+
+    <div class="press-section">
+      <h2>Press Contact</h2>
+      <div class="contact-info">
+        <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> <a href="mailto:press@minimalistnotes.app">press@minimalistnotes.app</a></p>
+        <p><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> +1 (415) 555-0123</p>
+        <p><i class="fa-brands fa-twitter"></i> <strong>Twitter:</strong> <a href="#">@minimalistnotes</a></p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ENHANCED FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <h4>Minimalist Notes</h4>
+      <p>Focus. Write. Think.</p>
+
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:support@minimalistnotes.app" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Product -->
+    <div class="footer-column">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+
+
+
+    <!-- Column 4: Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press Kit</a>
+    </div>
+
+    <!-- Column 5: Legal & Support -->
+    <div class="footer-column">
+      <h4>Legal & Support</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Support Center</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+    </div>
+
+  </div>
+
+  <!-- Coming Soon Banner -->
+  <div class="coming-soon-banner">
+    <i class="fa-solid fa-rocket"></i>
+    Desktop App & Advanced Sync Features — Coming Soon
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    © 2026 Minimalist Notes. All rights reserved.
+    
+    <a href="404.html">404 Page</a>
+    
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/theme.js"></script>
+<script>
+function toggleDropdown() {
+  const dropdown = document.getElementById('homeDropdown');
+  dropdown.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

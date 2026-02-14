@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Minimalist Notes</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/sticky-note.png">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    /* Dashboard Specific Styles */
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .dashboard-header {
+      margin-bottom: 40px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 36px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px var(--shadow-color);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+    }
+
+    .stat-icon.blue {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+    }
+
+    .stat-icon.green {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .stat-icon.purple {
+      background: linear-gradient(135deg, #9333ea, #a855f7);
+    }
+
+    .stat-icon.orange {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+    }
+
+    .stat-info h3 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-info p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Main Dashboard Layout */
+    .dashboard-main {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+    }
+
+    /* Sidebar */
+    .dashboard-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 32px;
+    }
+
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-btn {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px var(--shadow-hover);
+    }
+
+    .folder-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .folder-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .folder-item:hover,
+    .folder-item.active {
+      background: var(--bg-primary);
+      color: var(--accent-color);
+    }
+
+    .folder-item i {
+      font-size: 16px;
+    }
+
+    .folder-count {
+      margin-left: auto;
+      font-size: 12px;
+      background: var(--bg-primary);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* Notes Area */
+    .notes-area {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .notes-header h2 {
+      font-size: 24px;
+      color: var(--text-primary);
+    }
+
+    .notes-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .view-btn {
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-color);
+    }
+
+    .view-btn:hover {
+      color: var(--accent-color);
+    }
+
+    /* Notes Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .note-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px var(--shadow-color);
+      border-color: var(--accent-color);
+    }
+
+    .note-card h3 {
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-preview {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .note-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .note-action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .note-action-btn:hover {
+      color: var(--accent-color);
+    }
+
+    /* List View */
+    .notes-list {
+      display: none;
+    }
+
+    .notes-list.active {
+      display: block;
+    }
+
+    .note-list-item {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .note-list-item:hover {
+      border-color: var(--accent-color);
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .note-list-content {
+      flex: 1;
+    }
+
+    .note-list-content h3 {
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .note-list-content p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      color: var(--text-tertiary);
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 24px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 700px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h2 {
+      font-size: 24px;
+      color: var(--text-primary);
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .close-modal:hover {
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+
+    .form-group textarea {
+      min-height: 200px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .btn-cancel {
+      padding: 10px 20px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel:hover {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-save {
+      padding: 10px 20px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-save:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dashboard-main {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-sidebar {
+        position: relative;
+        top: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-container {
+        padding: 20px 16px;
+      }
+
+      .dashboard-header h1 {
+        font-size: 28px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .notes-actions {
+        flex-direction: column;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+
+      .modal-content {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body onload="updateNavbarAuth(); initDashboard()">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <i class="fa-solid fa-note-sticky"></i> Minimalist Notes
+  </div>
+  
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="navbar-controls">
+    <ul class="nav-menu" id="navMenu">
+      <li class="home-dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown()" aria-label="Home menu">
+          Home <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content" id="homeDropdown">
+          <a href="home-page-1.html">Home Page 1</a>
+          <a href="home-page-2.html">Home Page 2</a>
+        </div>
+      </li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+
+      <li>
+        <button
+          class="auth-btn logout-btn"
+          id="logoutBtn"
+          onclick="logout()"
+          style="display:none;"
+        >
+          Logout
+        </button>
+      </li>
+    </ul>
+
+    <!-- Theme and RTL Toggle Buttons -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+    
+    <button class="rtl-toggle" id="rtl-toggle" aria-label="Toggle RTL">
+      <i class="fa-solid fa-align-left" id="rtl-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- DASHBOARD CONTAINER -->
+<div class="dashboard-container">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Manage and organize all your notes in one place</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="fa-solid fa-note-sticky"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="totalNotes">0</h3>
+        <p>Total Notes</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="fa-solid fa-folder"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="totalFolders">4</h3>
+        <p>Folders</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="recentNotes">0</h3>
+        <p>This Week</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="favoriteNotes">0</h3>
+        <p>Favorites</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+        <i class="fa-solid fa-calendar-check"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="todayNotes">0</h3>
+        <p>Today</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
+        <i class="fa-solid fa-pen-to-square"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="draftNotes">0</h3>
+        <p>Drafts</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dashboard-main">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-section">
+        <button class="sidebar-btn" onclick="openNoteModal()">
+          <i class="fa-solid fa-plus"></i>
+          New Note
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Folders</h3>
+        <ul class="folder-list">
+          <li class="folder-item active" onclick="filterNotes('all')">
+            <i class="fa-solid fa-inbox"></i>
+            <span>All Notes</span>
+            <span class="folder-count" id="allCount">0</span>
+          </li>
+          <li class="folder-item" onclick="filterNotes('personal')">
+            <i class="fa-solid fa-user"></i>
+            <span>Personal</span>
+            <span class="folder-count" id="personalCount">0</span>
+          </li>
+          <li class="folder-item" onclick="filterNotes('work')">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Work</span>
+            <span class="folder-count" id="workCount">0</span>
+          </li>
+          <li class="folder-item" onclick="filterNotes('ideas')">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Ideas</span>
+            <span class="folder-count" id="ideasCount">0</span>
+          </li>
+          <li class="folder-item" onclick="filterNotes('archive')">
+            <i class="fa-solid fa-archive"></i>
+            <span>Archive</span>
+            <span class="folder-count" id="archiveCount">0</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Notes Area -->
+    <main class="notes-area">
+      <div class="notes-header">
+        <h2 id="currentFolder">All Notes</h2>
+        <div class="notes-actions">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search notes..." onkeyup="searchNotes()">
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" onclick="switchView('grid')">
+              <i class="fa-solid fa-grid"></i>
+            </button>
+            <button class="view-btn" onclick="switchView('list')">
+              <i class="fa-solid fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes Grid View -->
+      <div class="notes-grid active" id="notesGrid">
+        <!-- Notes will be dynamically inserted here -->
+      </div>
+
+      <!-- Notes List View -->
+      <div class="notes-list" id="notesList">
+        <!-- Notes will be dynamically inserted here -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <i class="fa-solid fa-note-sticky"></i>
+        <h3>No notes yet</h3>
+        <p>Create your first note to get started</p>
+        <button class="primary-btn" onclick="openNoteModal()">
+          <i class="fa-solid fa-plus"></i> Create Note
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Note Modal -->
+<div class="modal" id="noteModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalTitle">Create New Note</h2>
+      <button class="close-modal" onclick="closeNoteModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form onsubmit="saveNote(event)">
+      <div class="form-group">
+        <label for="noteTitle">Title</label>
+        <input type="text" id="noteTitle" placeholder="Enter note title..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="noteContent">Content</label>
+        <textarea id="noteContent" placeholder="Start writing..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="noteFolder">Folder</label>
+        <select id="noteFolder" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary);">
+          <option value="personal">Personal</option>
+          <option value="work">Work</option>
+          <option value="ideas">Ideas</option>
+          <option value="archive">Archive</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeNoteModal()">Cancel</button>
+        <button type="submit" class="btn-save">
+          <i class="fa-solid fa-save"></i> Save Note
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/theme.js"></script>
+
+<script>
+  // Dropdown toggle function
+  function toggleDropdown() {
+    const dropdown = document.getElementById('homeDropdown');
+    dropdown.classList.toggle('show');
+  }
+
+  // Close dropdown when clicking outside
+  window.addEventListener('click', function(event) {
+    if (!event.target.matches('.dropdown-btn') && !event.target.matches('.dropdown-btn *')) {
+      const dropdowns = document.getElementsByClassName('dropdown-content');
+      for (let i = 0; i < dropdowns.length; i++) {
+        const openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  });
+
+  // Dashboard functionality
+  let notes = [];
+  let currentFilter = 'all';
+  let currentView = 'grid';
+  let editingNoteId = null;
+
+  function initDashboard() {
+    // Load notes from localStorage
+    const savedNotes = localStorage.getItem('notes');
+    if (savedNotes) {
+      notes = JSON.parse(savedNotes);
+    } else {
+      // Create sample notes
+      notes = [
+        {
+          id: Date.now() + 1,
+          title: 'Welcome to Minimalist Notes',
+          content: 'This is your first note! You can edit, delete, or create new notes using the dashboard.',
+          folder: 'personal',
+          date: new Date().toISOString(),
+          favorite: false
+        },
+        {
+          id: Date.now() + 2,
+          title: 'Project Ideas',
+          content: 'Brainstorm session for new project features and improvements.',
+          folder: 'ideas',
+          date: new Date(Date.now() - 86400000).toISOString(),
+          favorite: true
+        },
+        {
+          id: Date.now() + 3,
+          title: 'Meeting Notes',
+          content: 'Discussion points from today\'s team meeting about Q1 goals.',
+          folder: 'work',
+          date: new Date(Date.now() - 172800000).toISOString(),
+          favorite: false
+        }
+      ];
+      saveNotesToStorage();
+    }
+
+    updateStats();
+    renderNotes();
+  }
+
+  function saveNotesToStorage() {
+    localStorage.setItem('notes', JSON.stringify(notes));
+  }
+
+  function updateStats() {
+    const totalNotes = notes.length;
+    const recentNotes = notes.filter(note => {
+      const noteDate = new Date(note.date);
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      return noteDate > weekAgo;
+    }).length;
+    const favoriteNotes = notes.filter(note => note.favorite).length;
+    
+    // Calculate today's notes
+    const todayNotes = notes.filter(note => {
+      const noteDate = new Date(note.date);
+      const today = new Date();
+      return noteDate.toDateString() === today.toDateString();
+    }).length;
+    
+    // Calculate draft notes (notes with less than 50 characters)
+    const draftNotes = notes.filter(note => note.content.length < 50).length;
+
+    document.getElementById('totalNotes').textContent = totalNotes;
+    document.getElementById('recentNotes').textContent = recentNotes;
+    document.getElementById('favoriteNotes').textContent = favoriteNotes;
+    document.getElementById('todayNotes').textContent = todayNotes;
+    document.getElementById('draftNotes').textContent = draftNotes;
+
+    // Update folder counts
+    document.getElementById('allCount').textContent = totalNotes;
+    document.getElementById('personalCount').textContent = notes.filter(n => n.folder === 'personal').length;
+    document.getElementById('workCount').textContent = notes.filter(n => n.folder === 'work').length;
+    document.getElementById('ideasCount').textContent = notes.filter(n => n.folder === 'ideas').length;
+    document.getElementById('archiveCount').textContent = notes.filter(n => n.folder === 'archive').length;
+  }
+
+  function renderNotes() {
+    const gridView = document.getElementById('notesGrid');
+    const listView = document.getElementById('notesList');
+    const emptyState = document.getElementById('emptyState');
+
+    let filteredNotes = notes;
+    if (currentFilter !== 'all') {
+      filteredNotes = notes.filter(note => note.folder === currentFilter);
+    }
+
+    // Search filter
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    if (searchTerm) {
+      filteredNotes = filteredNotes.filter(note => 
+        note.title.toLowerCase().includes(searchTerm) || 
+        note.content.toLowerCase().includes(searchTerm)
+      );
+    }
+
+    if (filteredNotes.length === 0) {
+      gridView.style.display = 'none';
+      listView.style.display = 'none';
+      emptyState.style.display = 'block';
+      return;
+    }
+
+    emptyState.style.display = 'none';
+
+    // Render Grid View
+    gridView.innerHTML = filteredNotes.map(note => `
+      <div class="note-card" onclick="editNote(${note.id})">
+        <h3>${note.title}</h3>
+        <p class="note-preview">${note.content}</p>
+        <div class="note-meta">
+          <span class="note-date">
+            <i class="fa-solid fa-calendar"></i>
+            ${formatDate(note.date)}
+          </span>
+          <div class="note-actions">
+            <button class="note-action-btn" onclick="event.stopPropagation(); toggleFavorite(${note.id})">
+              <i class="fa-${note.favorite ? 'solid' : 'regular'} fa-star"></i>
+            </button>
+            <button class="note-action-btn" onclick="event.stopPropagation(); deleteNote(${note.id})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Render List View
+    listView.innerHTML = filteredNotes.map(note => `
+      <div class="note-list-item" onclick="editNote(${note.id})">
+        <div class="note-list-content">
+          <h3>${note.title}</h3>
+          <p>${note.content.substring(0, 100)}${note.content.length > 100 ? '...' : ''}</p>
+        </div>
+        <div class="note-meta">
+          <span class="note-date">
+            <i class="fa-solid fa-calendar"></i>
+            ${formatDate(note.date)}
+          </span>
+          <div class="note-actions">
+            <button class="note-action-btn" onclick="event.stopPropagation(); toggleFavorite(${note.id})">
+              <i class="fa-${note.favorite ? 'solid' : 'regular'} fa-star"></i>
+            </button>
+            <button class="note-action-btn" onclick="event.stopPropagation(); deleteNote(${note.id})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diff = now - date;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return `${days} days ago`;
+    
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function filterNotes(folder) {
+    currentFilter = folder;
+    
+    // Update active folder
+    document.querySelectorAll('.folder-item').forEach(item => {
+      item.classList.remove('active');
+    });
+    event.target.closest('.folder-item').classList.add('active');
+
+    // Update header
+    const folderNames = {
+      'all': 'All Notes',
+      'personal': 'Personal',
+      'work': 'Work',
+      'ideas': 'Ideas',
+      'archive': 'Archive'
+    };
+    document.getElementById('currentFolder').textContent = folderNames[folder];
+
+    renderNotes();
+  }
+
+  function switchView(view) {
+    currentView = view;
+    
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.closest('.view-btn').classList.add('active');
+
+    const gridView = document.getElementById('notesGrid');
+    const listView = document.getElementById('notesList');
+
+    if (view === 'grid') {
+      gridView.classList.add('active');
+      gridView.style.display = 'grid';
+      listView.classList.remove('active');
+      listView.style.display = 'none';
+    } else {
+      listView.classList.add('active');
+      listView.style.display = 'block';
+      gridView.classList.remove('active');
+      gridView.style.display = 'none';
+    }
+  }
+
+  function searchNotes() {
+    renderNotes();
+  }
+
+  function openNoteModal() {
+    editingNoteId = null;
+    document.getElementById('modalTitle').textContent = 'Create New Note';
+    document.getElementById('noteTitle').value = '';
+    document.getElementById('noteContent').value = '';
+    document.getElementById('noteFolder').value = currentFilter === 'all' ? 'personal' : currentFilter;
+    document.getElementById('noteModal').classList.add('active');
+  }
+
+  function closeNoteModal() {
+    document.getElementById('noteModal').classList.remove('active');
+    editingNoteId = null;
+  }
+
+  function editNote(noteId) {
+    const note = notes.find(n => n.id === noteId);
+    if (!note) return;
+
+    editingNoteId = noteId;
+    document.getElementById('modalTitle').textContent = 'Edit Note';
+    document.getElementById('noteTitle').value = note.title;
+    document.getElementById('noteContent').value = note.content;
+    document.getElementById('noteFolder').value = note.folder;
+    document.getElementById('noteModal').classList.add('active');
+  }
+
+  function saveNote(event) {
+    event.preventDefault();
+
+    const title = document.getElementById('noteTitle').value;
+    const content = document.getElementById('noteContent').value;
+    const folder = document.getElementById('noteFolder').value;
+
+    if (editingNoteId) {
+      // Update existing note
+      const note = notes.find(n => n.id === editingNoteId);
+      note.title = title;
+      note.content = content;
+      note.folder = folder;
+    } else {
+      // Create new note
+      const newNote = {
+        id: Date.now(),
+        title,
+        content,
+        folder,
+        date: new Date().toISOString(),
+        favorite: false
+      };
+      notes.unshift(newNote);
+    }
+
+    saveNotesToStorage();
+    updateStats();
+    renderNotes();
+    closeNoteModal();
+  }
+
+  function deleteNote(noteId) {
+    if (confirm('Are you sure you want to delete this note?')) {
+      notes = notes.filter(note => note.id !== noteId);
+      saveNotesToStorage();
+      updateStats();
+      renderNotes();
+    }
+  }
+
+  function toggleFavorite(noteId) {
+    const note = notes.find(n => n.id === noteId);
+    if (note) {
+      note.favorite = !note.favorite;
+      saveNotesToStorage();
+      updateStats();
+      renderNotes();
+    }
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('noteModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeNoteModal();
+    }
+  });
+</script>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>Minimalist Notes</h4>
+      <p>Focus. Write. Think.</p>
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:support@minimalistnotes.app" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Legal & Support</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+    </div>
+  </div>
+
+  <div class="coming-soon-banner">
+    <i class="fa-solid fa-rocket"></i>
+    Desktop App & Advanced Sync Features — Coming Soon
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Minimalist Notes. All rights reserved.
+    <a href="404.html">404 Page</a>
+  </div>
+</footer>
+
+</body>
+</html>

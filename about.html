@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Minimalist Notes</title>
+  <link rel="icon" type="image/png" href="images/sticky-note.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body onload="updateNavbarAuth()">
+
+    <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-note-sticky"></i> Minimalist Notes
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="navbar-controls">
+    <ul class="nav-menu" id="navMenu">
+<li class="home-dropdown">
+      <button class="dropdown-btn" onclick="toggleDropdown()" aria-label="Home menu">
+        Home <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="dropdown-content" id="homeDropdown">
+        <a href="home-page-1.html">Home Page 1</a>
+        <a href="home-page-2.html">Home Page 2</a>
+      </div>
+    </li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li>
+        <button class="auth-btn logout-btn" id="logoutBtn" onclick="logout()" style="display:none;">
+          Logout
+        </button>
+      </li>
+    </ul>
+
+    <!-- Theme and RTL Toggle Buttons -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+    
+    <button class="rtl-toggle" id="rtl-toggle" aria-label="Toggle RTL">
+      <i class="fa-solid fa-align-left" id="rtl-icon"></i>
+    </button>
+  </div>
+  </nav>
+
+  <section class="page-header">
+    <h1>About Minimalist Notes</h1>
+    <p>Building a calm, focused writing experience for modern knowledge workers.</p>
+  </section>
+
+  <section class="about-section enhanced">
+    <div class="about-container" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+      <div class="about-block card" style="grid-column: span 1;">
+        <h2>Our Mission</h2>
+        <p>Enable clear thinking and deep work through a distraction-free writing environment. We believe that simplicity is the ultimate sophistication when it comes to note-taking.</p>
+      </div>
+
+      <div class="about-block card" style="grid-column: span 1;">
+        <h2>Our Story</h2>
+        <p>Created as a response to complex productivity tools, Minimalist Notes emphasizes simplicity, speed, and usability. We started with a simple idea: what if note-taking could be effortless?</p>
+      </div>
+
+      <div class="about-block card" style="grid-column: span 1;">
+        <h2>Our Core Values</h2>
+        <ul class="about-values">
+          <li>Focus over feature overload</li>
+          <li>Performance and speed</li>
+          <li>User privacy and ownership</li>
+          <li>Intentional design</li>
+          <li>Continuous improvement</li>
+          <li>User-centric approach</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="why-choose-section" style="padding: 80px 24px; background: var(--bg-primary);">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center; margin-bottom: 60px;">
+      <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 16px; color: var(--text-primary);">Why Choose Minimalist Notes?</h2>
+      <p style="font-size: 18px; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">We're not just another note-taking app. Here's what makes us different.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; max-width: 1200px; margin: 0 auto;">
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #2563eb, #3b82f6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Lightning Fast</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Optimized for speed with instant load times. Your notes appear the moment you need them.</p>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #16a34a, #22c55e); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Privacy First</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Your thoughts are yours alone. No ads, no tracking, complete ownership of your data.</p>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #9333ea, #a855f7); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Community Driven</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Built with feedback from thousands of users who value simplicity and productivity.</p>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #ea580c, #f97316); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-mobile-screen"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Cross-Platform</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Access your notes from any device. Desktop, mobile, or web - we've got you covered.</p>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #ec4899, #f472b6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Beautiful Design</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Clean, minimal interface that adapts to your preferences with light and dark modes.</p>
+      </div>
+
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #06b6d4, #22d3ee); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px; color: white;">
+          <i class="fa-solid fa-infinity"></i>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Unlimited Notes</h3>
+        <p style="color: var(--text-secondary); line-height: 1.7;">Create as many notes as you need. No artificial limits, no subscription tiers for basic features.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <h2>Product Development Journey</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>Q1 2025 - Concept Ideation</h4>
+        <p>Defined the vision for a minimalist writing platform. Conducted extensive user research to understand pain points in existing note-taking solutions.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Q2 2025 - UI/UX Design</h4>
+        <p>Established clean layout and distraction-free interface. Multiple iterations based on user feedback and usability testing.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Q3 2025 - Prototype Development</h4>
+        <p>Built functional frontend experience for early testing. Implemented core features including note creation, editing, and organization.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Q4 2025 - Beta Testing</h4>
+        <p>Released to select group of beta testers. Gathered feedback and refined features based on real-world usage patterns.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Q1 2026 - Public Launch</h4>
+        <p>Official public release with full feature set. Ongoing improvements and feature expansion based on community feedback.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Future - Platform Expansion</h4>
+        <p>Desktop apps, mobile applications, advanced sync features, and collaborative tools in development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <h2>Meet the Team</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 50px; color: var(--text-secondary); font-size: 18px;">
+      A passionate team dedicated to creating the best minimalist note-taking experience
+    </p>
+    <div class="team-grid">
+      <div class="team-card">
+        <i class="fa-solid fa-user"></i>
+        <h4>Product Design</h4>
+        <p>UI/UX & Experience Strategy</p>
+      </div>
+
+      <div class="team-card">
+        <i class="fa-solid fa-code"></i>
+        <h4>Development</h4>
+        <p>Frontend Engineering</p>
+      </div>
+
+      <div class="team-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h4>Product Vision</h4>
+        <p>Concept & Roadmap Planning</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS SECTION -->
+  <section style="padding: 80px 24px; background: var(--bg-secondary);">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 16px; color: var(--text-primary);">Our Achievements</h2>
+      <p style="font-size: 18px; color: var(--text-secondary); margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto;">Milestones we've reached on our journey to redefine note-taking</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 60px;">
+        <div>
+          <div style="font-size: 56px; font-weight: 800; color: var(--accent-color); margin-bottom: 12px;">50K+</div>
+          <p style="font-size: 18px; color: var(--text-secondary);">Active Users</p>
+        </div>
+        <div>
+          <div style="font-size: 56px; font-weight: 800; color: var(--accent-color); margin-bottom: 12px;">1M+</div>
+          <p style="font-size: 18px; color: var(--text-secondary);">Notes Created</p>
+        </div>
+        <div>
+          <div style="font-size: 56px; font-weight: 800; color: var(--accent-color); margin-bottom: 12px;">99.9%</div>
+          <p style="font-size: 18px; color: var(--text-secondary);">Uptime</p>
+        </div>
+        <div>
+          <div style="font-size: 56px; font-weight: 800; color: var(--accent-color); margin-bottom: 12px;">4.9/5</div>
+          <p style="font-size: 18px; color: var(--text-secondary);">User Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision-band">
+    <h2>Our Vision</h2>
+    <p>To become the most trusted minimalist writing platform for focused professionals worldwide. We envision a future where note-taking is effortless, intuitive, and accessible to everyone.</p>
+    <div style="margin-top: 32px;">
+     
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3><i class="fa-solid fa-rocket" style="color: var(--accent-color); margin-right: 12px;"></i>Fast</h3>
+        <p>Lightweight Performance</p>
+      </div>
+      <div class="stat-card">
+        <h3><i class="fa-solid fa-lock" style="color: var(--accent-color); margin-right: 12px;"></i>Secure</h3>
+        <p>Privacy-First Approach</p>
+      </div>
+      <div class="stat-card">
+        <h3><i class="fa-solid fa-heart" style="color: var(--accent-color); margin-right: 12px;"></i>Loved</h3>
+        <p>By Thousands of Users</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ENHANCED FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <h4>Minimalist Notes</h4>
+      <p>Focus. Write. Think.</p>
+
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:support@minimalistnotes.app" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Product -->
+    <div class="footer-column">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+
+    <!-- Column 4: Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press Kit</a>
+    </div>
+
+    <!-- Column 5: Legal & Support -->
+    <div class="footer-column">
+      <h4>Legal & Support</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Support Center</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+    </div>
+
+  </div>
+
+  <!-- Coming Soon Banner -->
+  <div class="coming-soon-banner">
+    <i class="fa-solid fa-rocket"></i>
+    Desktop App & Advanced Sync Features — Coming Soon
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    © 2026 Minimalist Notes. All rights reserved.
+    
+    <a href="404.html">404 Page</a>
+    
+  </div>
+</footer>
+
+  <script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/theme.js"></script>
+<script>
+function toggleDropdown() {
+  const dropdown = document.getElementById('homeDropdown');
+  dropdown.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

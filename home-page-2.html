@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Notes | Your Thoughts, Organized</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/sticky-note.png">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    /* Additional styles for Home Page 2 */
+    .home-dropdown {
+      position: relative;
+    }
+
+    .dropdown-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .dropdown-btn:hover {
+      color: var(--accent-color);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--bg-card);
+      min-width: 160px;
+      box-shadow: 0 8px 20px var(--shadow-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-top: 8px;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown-content.show {
+      display: block;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 12px 16px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .dropdown-content a::after {
+      display: none;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    /* Split Hero Layout */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      align-items: center;
+    }
+
+    .hero-left-content {
+      padding: 80px 8% 80px 8%;
+      background: var(--bg-secondary);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-left-content h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .hero-left-content .highlight {
+      color: var(--accent-color);
+    }
+
+    .hero-left-content p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      color: var(--text-secondary);
+    }
+
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .badge-item i {
+      color: var(--accent-color);
+      font-size: 20px;
+    }
+
+    .hero-buttons-split {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-right-image {
+      position: relative;
+      height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1200&h=1600&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-right-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to right, var(--bg-secondary) 0%, transparent 50%);
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      padding: 100px 24px;
+      background: var(--bg-primary);
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 80px;
+    }
+
+    .section-title h2 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .section-title p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .benefits-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .benefit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px 28px;
+      transition: all 0.3s;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px var(--shadow-color);
+      border-color: var(--accent-color);
+    }
+
+    .benefit-number {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-color);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .benefit-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .benefit-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* Use Cases Section */
+    .use-cases {
+      padding: 100px 24px;
+      background: var(--bg-secondary);
+    }
+
+    .use-cases-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+    }
+
+    .use-case-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 400px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .use-case-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .use-case-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .use-case-card:hover .use-case-image {
+      transform: scale(1.05);
+    }
+
+    .use-case-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      color: white;
+    }
+
+    .use-case-tag {
+      display: inline-block;
+      background: var(--accent-color);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .use-case-overlay h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .use-case-overlay p {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      padding: 100px 24px;
+      background: var(--bg-primary);
+    }
+
+    .testimonials-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-size: 48px;
+      color: var(--accent-color);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .author-info h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .author-info p {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      margin: 0;
+    }
+
+    /* Comparison Table */
+    .comparison-section {
+      padding: 100px 24px;
+      background: var(--bg-secondary);
+    }
+
+    .comparison-table {
+      max-width: 900px;
+      margin: 60px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      background: var(--accent-color);
+      color: white;
+      padding: 20px 24px;
+      font-weight: 700;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-row:hover {
+      background: var(--bg-primary);
+    }
+
+    .feature-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .check-icon {
+      text-align: center;
+      color: var(--accent-color);
+      font-size: 20px;
+    }
+
+    .cross-icon {
+      text-align: center;
+      color: var(--text-tertiary);
+      opacity: 0.5;
+      font-size: 20px;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      padding: 120px 24px;
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+      color: white;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 52px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .final-cta p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-large-white {
+      background: white;
+      color: var(--accent-color);
+      padding: 16px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-large-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-large-outline {
+      background: transparent;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      border: 2px solid white;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-large-outline:hover {
+      background: white;
+      color: var(--accent-color);
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left-content {
+        padding: 60px 5%;
+      }
+
+      .hero-left-content h1 {
+        font-size: 40px;
+      }
+
+      .hero-right-image {
+        min-height: 400px;
+        height: auto;
+      }
+
+      .section-title h2,
+      .final-cta h2 {
+        font-size: 36px;
+      }
+
+      .table-header,
+      .table-row {
+        grid-template-columns: 2fr 1fr 1fr;
+        font-size: 14px;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-left-content h1 {
+        font-size: 32px;
+      }
+
+      .trust-badges {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero-buttons-split {
+        flex-direction: column;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .final-cta h2 {
+        font-size: 32px;
+      }
+
+      .cta-button-group {
+        flex-direction: column;
+      }
+
+      .btn-large-white,
+      .btn-large-outline {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body onload="updateNavbarAuth()">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <i class="fa-solid fa-note-sticky"></i> Minimalist Notes
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="navbar-controls">
+    <ul class="nav-menu" id="navMenu">
+      <li class="home-dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown()" aria-label="Home menu">
+          Home <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content" id="homeDropdown">
+          <a href="home-page-1.html">Home Page 1</a>
+          <a href="home-page-2.html">Home Page 2</a>
+        </div>
+      </li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html"">Dashboard</a></li>
+
+      <!-- LOGOUT ONLY -->
+      <li>
+        <button
+          class="auth-btn logout-btn"
+          id="logoutBtn"
+          onclick="logout()"
+          style="display:none;"
+        >
+          Logout
+        </button>
+      </li>
+    </ul>
+
+    <!-- Theme and RTL Toggle Buttons -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+    
+    <button class="rtl-toggle" id="rtl-toggle" aria-label="Toggle RTL">
+      <i class="fa-solid fa-align-left" id="rtl-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-split">
+  <div class="hero-left-content">
+    <h1>
+      Your Thoughts, <span class="highlight">Organized</span>
+    </h1>
+    
+    <p>
+      Stop letting great ideas slip away. Capture everything that matters in a beautiful, 
+      distraction-free space designed for clarity and focus.
+    </p>
+
+    <div class="trust-badges">
+      <div class="badge-item">
+        <i class="fa-solid fa-star"></i>
+        <span>4.9/5 Rating</span>
+      </div>
+      <div class="badge-item">
+        <i class="fa-solid fa-users"></i>
+        <span>50,000+ Users</span>
+      </div>
+      <div class="badge-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Privacy Focused</span>
+      </div>
+    </div>
+    
+    <div class="hero-buttons-split">
+      <a href="login.html" class="primary-btn">
+        Start For Free <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#benefits" class="secondary-btn">
+        See How It Works
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right-image"></div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<section class="benefits-section" id="benefits">
+  <div class="section-title">
+    <h2>Why Choose Minimalist Notes?</h2>
+    <p>Simplicity meets power. Experience note-taking the way it should be.</p>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-number">01</div>
+      <h3>Zero Setup Required</h3>
+      <p>Start writing instantly. No complicated setup, no learning curve. Just open and type.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-number">02</div>
+      <h3>Works Offline</h3>
+      <p>Your notes are always accessible, even without internet. Sync automatically when you're back online.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-number">03</div>
+      <h3>Lightning Fast Search</h3>
+      <p>Find any note in milliseconds. Powerful search that understands what you're looking for.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-number">04</div>
+      <h3>Complete Privacy</h3>
+      <p>End-to-end encryption. Your notes are yours alone. No data mining, no tracking.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-number">05</div>
+      <h3>Beautiful Typography</h3>
+      <p>Carefully crafted fonts and spacing make reading and writing a pleasure.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-number">06</div>
+      <h3>Export Anywhere</h3>
+      <p>Take your notes with you. Export to PDF, Markdown, or plain text anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases">
+  <div class="section-title">
+    <h2>Perfect For Every Need</h2>
+    <p>From students to professionals, Minimalist Notes adapts to your workflow</p>
+  </div>
+
+  <div class="use-cases-grid">
+    <div class="use-case-card">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop&q=80" alt="Students" class="use-case-image">
+      <div class="use-case-overlay">
+        <span class="use-case-tag">Students</span>
+        <h3>Study Smarter</h3>
+        <p>Take lecture notes, organize research, and ace your exams</p>
+      </div>
+    </div>
+
+    <div class="use-case-card">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&h=600&fit=crop&q=80" alt="Professionals" class="use-case-image">
+      <div class="use-case-overlay">
+        <span class="use-case-tag">Professionals</span>
+        <h3>Stay Productive</h3>
+        <p>Meeting notes, project planning, and daily task management</p>
+      </div>
+    </div>
+
+    <div class="use-case-card">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&h=600&fit=crop&q=80" alt="Writers" class="use-case-image">
+      <div class="use-case-overlay">
+        <span class="use-case-tag">Writers</span>
+        <h3>Write More</h3>
+        <p>Draft articles, stories, and ideas in a distraction-free space</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-title">
+    <h2>Loved by Thousands</h2>
+    <p>See what our users are saying about Minimalist Notes</p>
+  </div>
+
+  <div class="testimonials-container">
+    <div class="testimonial">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">
+        I've tried dozens of note apps, but Minimalist Notes is the only one I've stuck with. 
+        It's fast, beautiful, and stays out of my way. Perfect for my daily journaling.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AJ</div>
+        <div class="author-info">
+          <h4>Alex Johnson</h4>
+          <p>Content Writer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">
+        As a student, I need to take notes quickly during lectures. This app loads instantly 
+        and never crashes. The markdown support is a game-changer for formatting.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SP</div>
+        <div class="author-info">
+          <h4>Sarah Park</h4>
+          <p>Computer Science Student</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">
+        Finally, a note app that respects my privacy. No ads, no tracking, just pure functionality. 
+        The offline mode means I can write anywhere, anytime.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div class="author-info">
+          <h4>Michael Roberts</h4>
+          <p>Software Developer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison-section">
+  <div class="section-title">
+    <h2>Minimalist Notes vs Others</h2>
+    <p>See why users are switching to Minimalist Notes</p>
+  </div>
+
+  <div class="comparison-table">
+    <div class="table-header">
+      <div>Feature</div>
+      <div style="text-align: center;">Minimalist Notes</div>
+      <div style="text-align: center;">Other Apps</div>
+    </div>
+    
+    <div class="table-row">
+      <div class="feature-name">Lightning Fast Performance</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="cross-icon"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <div class="table-row">
+      <div class="feature-name">No Ads or Tracking</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="cross-icon"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <div class="table-row">
+      <div class="feature-name">Offline Mode</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="cross-icon"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <div class="table-row">
+      <div class="feature-name">Markdown Support</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+    </div>
+
+    <div class="table-row">
+      <div class="feature-name">Clean, Minimal Interface</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="cross-icon"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <div class="table-row">
+      <div class="feature-name">Free Forever Plan</div>
+      <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="cross-icon"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to Transform Your Note-Taking?</h2>
+  <p>
+    Join 50,000+ users who've already made the switch to a better way of capturing ideas. 
+    Start for free today, no credit card required.
+  </p>
+  <div class="cta-button-group">
+    <a href="login.html" class="btn-large-white">
+      Get Started Free <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    <a href="pricing.html" class="btn-large-outline">
+      View Pricing Plans
+    </a>
+  </div>
+</section>
+
+<!-- ENHANCED FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <h4>Minimalist Notes</h4>
+      <p>Focus. Write. Think.</p>
+
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:support@minimalistnotes.app" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Product -->
+    <div class="footer-column">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+
+    <!-- Column 4: Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press Kit</a>
+    </div>
+
+    <!-- Column 5: Legal & Support -->
+    <div class="footer-column">
+      <h4>Legal & Support</h4>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Support Center</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security</a>
+    </div>
+
+  </div>
+
+  <!-- Coming Soon Banner -->
+  <div class="coming-soon-banner">
+    <i class="fa-solid fa-rocket"></i>
+    Desktop App & Advanced Sync Features — Coming Soon
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    © 2026 Minimalist Notes. All rights reserved.
+    
+    <a href="404.html">404 Page</a>
+    
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/theme.js"></script>
+
+<script>
+  function toggleDropdown() {
+    const dropdown = document.getElementById('homeDropdown');
+    dropdown.classList.toggle('show');
+  }
+
+  // Close dropdown when clicking outside
+  window.addEventListener('click', function(event) {
+    if (!event.target.matches('.dropdown-btn') && !event.target.matches('.dropdown-btn *')) {
+      const dropdowns = document.getElementsByClassName('dropdown-content');
+      for (let i = 0; i < dropdowns.length; i++) {
+        const openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
